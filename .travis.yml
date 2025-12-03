@@ -13,3 +13,10 @@ after_success:
   - docker build -t btkoanh/multi-nginx ./nginx
   - docker build -t btkoanh/multi-server ./server
   - docker build -t btkoanh/multi-worker ./worker
+
+  - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_ID" --password--stdin
+  #Đẩy tất cả hình ảnh lên docker hub
+  - docker push btkoanh/multi-client
+  - docker push btkoanh/multi-nginx
+  - docker push btkoanh/multi-server
+  - docker push btkoanh/multi-worker
