@@ -1,0 +1,15 @@
+sudo: required
+services:
+  - docker
+
+before_install:
+  - docker build -t btkoanh/react-test -f ./client/Dockerfile.dev ./client
+
+script:
+  - docker run btkoanh/react-test npm test -- --coverage
+
+after_success:
+  - docker build -t btkoanh/multi-client ./client
+  - docker build -t btkoanh/multi-nginx ./nginx
+  - docker build -t btkoanh/multi-server ./server
+  - docker build -t btkoanh/multi-worker ./worker
